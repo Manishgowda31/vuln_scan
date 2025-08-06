@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Scanner Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image:url('background_image.jpg') ;
+            background: url('/mnt/data/cyber-security-theme-vector.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            backdrop-filter: blur(5px);
+        }
+
+        h1, h2, h3 {
+            color: #00bfff;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        form {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        form p {
+            margin: 10px 0;
+        }
+
+        button {
+            background-color: #00bfff;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #007bff;
+        }
+
+        .results, .error {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        p {
+            color: #b0c4de;
+        }
+    </style>
+</head>
+<body>
+    <h1>URL Scanner</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Scan</button>
+    </form>
+
+    {% if results %}
+        <div class="results">
+            <h2>Scan Results</h2>
+            <ul>
+                <li>CSRF: {{ results.csrf }}</li>
+                <li>SQL Injection: {{ results.sql_injection }}</li>
+                <li>XSS: {{ results.xss }}</li>
+                <li>Broken Access Control: {{ results.broken_access_control }}</li>
+            </ul>
+
+            {% if results.csrf %}
+                <h3>CSRF Vulnerability Detected</h3>
+                <p>Cross-Site Request Forgery (CSRF) is a type of attack that occurs when a malicious website tricks a user into performing an action on another site where they are authenticated. Make sure to use CSRF tokens to protect your forms.</p>
+            {% endif %}
+
+            {% if results.sql_injection %}
+                <h3>SQL Injection Vulnerability Detected</h3>
+                <p>SQL Injection is a code injection technique that exploits a security vulnerability in an application's software. It allows attackers to interfere with the queries an application makes to its database. Make sure to use parameterized queries or ORM methods.</p>
+            {% endif %}
+
+            {% if results.xss %}
+                <h3>XSS Vulnerability Detected</h3>
+                <p>Cross-Site Scripting (XSS) is a type of vulnerability that allows attackers to inject malicious scripts into content from otherwise trusted websites. Make sure to properly escape and validate user inputs.</p>
+            {% endif %}
+
+            {% if results.broken_access_control %}
+                <h3>Broken Access Control Vulnerability Detected</h3>
+                <p>Broken Access Control occurs when users are able to access resources or perform actions that they should not be able to. Make sure to properly implement and enforce access control mechanisms.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if results.error %}
+        <div class="error">
+            <h3>Error</h3>
+            <p>{{ results.error }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>
